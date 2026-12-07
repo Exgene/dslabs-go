@@ -165,7 +165,7 @@ func (s *RunState) timeLeft() time.Duration {
 	s.mu.Lock()
 	start := s.startTime
 	s.mu.Unlock()
-	return time.Until(start.Add(time.Duration(s.settings.Load().GetMaxTimeSecs()) * time.Second))
+	return time.Until(start.Add(time.Duration(s.settings.Load().timeLimitSecs()) * time.Second))
 }
 
 // WaitFor waits for the run to finish: until the client workers are done (if

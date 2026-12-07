@@ -55,15 +55,15 @@ func (s *SearchSettings) MaxDepth(d int) *SearchSettings {
 	return s
 }
 
-// GetMaxDepth returns the depth limit (-1 for unlimited).
-func (s *SearchSettings) GetMaxDepth() int {
+// depthLimit returns the depth limit (-1 for unlimited).
+func (s *SearchSettings) depthLimit() int {
 	s.smu.RLock()
 	defer s.smu.RUnlock()
 	return s.maxDepth
 }
 
 // DepthLimited reports whether the depth is limited.
-func (s *SearchSettings) DepthLimited() bool { return s.GetMaxDepth() >= 0 }
+func (s *SearchSettings) DepthLimited() bool { return s.depthLimit() >= 0 }
 
 // NumThreads sets the number of search goroutines.
 func (s *SearchSettings) NumThreads(n int) *SearchSettings {
@@ -73,8 +73,8 @@ func (s *SearchSettings) NumThreads(n int) *SearchSettings {
 	return s
 }
 
-// GetNumThreads returns the number of search goroutines.
-func (s *SearchSettings) GetNumThreads() int {
+// threadCount returns the number of search goroutines.
+func (s *SearchSettings) threadCount() int {
 	s.smu.RLock()
 	defer s.smu.RUnlock()
 	return s.numThreads
@@ -109,7 +109,7 @@ func (s *SearchSettings) SingleThreaded(b bool) *SearchSettings {
 }
 
 // IsSingleThreaded reports whether the search uses a single goroutine.
-func (s *SearchSettings) IsSingleThreaded() bool { return s.GetNumThreads() <= 1 }
+func (s *SearchSettings) IsSingleThreaded() bool { return s.threadCount() <= 1 }
 
 // MultiThreaded reports whether the search uses multiple goroutines.
 func (s *SearchSettings) MultiThreaded() bool { return !s.IsSingleThreaded() }

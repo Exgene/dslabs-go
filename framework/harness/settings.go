@@ -96,15 +96,15 @@ func (s *testSettings[T]) MaxTimeSecs(secs int) T {
 	return s.self
 }
 
-// GetMaxTimeSecs returns the time limit in seconds (-1 for none).
-func (s *testSettings[T]) GetMaxTimeSecs() int {
+// timeLimitSecs returns the time limit in seconds (-1 for none).
+func (s *testSettings[T]) timeLimitSecs() int {
 	s.mu.RLock()
 	defer s.mu.RUnlock()
 	return s.maxTimeSecs
 }
 
 // TimeLimited reports whether a time limit is set.
-func (s *testSettings[T]) TimeLimited() bool { return s.GetMaxTimeSecs() > 0 }
+func (s *testSettings[T]) TimeLimited() bool { return s.timeLimitSecs() > 0 }
 
 // SetTimeLimited sets (to the default) or removes the time limit.
 func (s *testSettings[T]) SetTimeLimited(limited bool) T {
@@ -120,7 +120,7 @@ func (s *testSettings[T]) SetTimeLimited(limited bool) T {
 
 // TimeUp reports whether the time limit has passed since start.
 func (s *testSettings[T]) TimeUp(start time.Time) bool {
-	secs := s.GetMaxTimeSecs()
+	secs := s.timeLimitSecs()
 	return secs > 0 && time.Since(start) > time.Duration(secs)*time.Second
 }
 

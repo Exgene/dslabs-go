@@ -212,7 +212,7 @@ func (s *search) checkState(st, parent *SearchState, minimize bool) stateStatus 
 	if s.settings.ShouldPrune(st) {
 		return statusPruned
 	}
-	if s.settings.DepthLimited() && st.depth >= s.settings.GetMaxDepth() {
+	if s.settings.DepthLimited() && st.depth >= s.settings.depthLimit() {
 		return statusPruned
 	}
 	return statusValid
@@ -244,7 +244,7 @@ func (s *search) run(initial *SearchState) *SearchResults {
 
 	if s.settings.MultiThreaded() {
 		var wg sync.WaitGroup
-		for range s.settings.GetNumThreads() {
+		for range s.settings.threadCount() {
 			wg.Add(1)
 			go func() {
 				defer wg.Done()
