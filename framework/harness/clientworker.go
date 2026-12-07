@@ -2,6 +2,7 @@ package harness
 
 import (
 	"context"
+	"fmt"
 	"time"
 
 	"github.com/Exgene/dslabs-go/framework"
@@ -97,11 +98,21 @@ func (c *ClientWorker) ExpectedAndReceived() (expected, received Result, ok bool
 	return c.mismatchExp, c.mismatchRecv, c.mismatch
 }
 
+// appendable returns the workload as an AppendableWorkload, panicking if
+// commands can't be added to it.
+func (c *ClientWorker) appendable() AppendableWorkload {
+	w, ok := c.workload.(AppendableWorkload)
+	if !ok {
+		panic(fmt.Sprintf("cannot add commands to %v's workload (%T)", c.Address(), c.workload))
+	}
+	return w
+}
+
 // AddCommand appends a command to the workload.
 func (c *ClientWorker) AddCommand(command Command) {
 	c.mon.Lock()
 	defer c.mon.Unlock()
-	c.workload.Add(command)
+	c.appendable().Add(command)
 	c.sendNextCommandWhilePossible()
 }
 
@@ -109,7 +120,7 @@ func (c *ClientWorker) AddCommand(command Command) {
 func (c *ClientWorker) AddCommandWithResult(command Command, result Result) {
 	c.mon.Lock()
 	defer c.mon.Unlock()
-	c.workload.AddWithResult(command, result)
+	c.appendable().AddWithResult(command, result)
 	c.sendNextCommandWhilePossible()
 }
 
@@ -117,7 +128,7 @@ func (c *ClientWorker) AddCommandWithResult(command Command, result Result) {
 func (c *ClientWorker) AddCommandString(command string) {
 	c.mon.Lock()
 	defer c.mon.Unlock()
-	c.workload.AddString(command)
+	c.appendable().AddString(command)
 	c.sendNextCommandWhilePossible()
 }
 
@@ -125,7 +136,7 @@ func (c *ClientWorker) AddCommandString(command string) {
 func (c *ClientWorker) AddCommandStringWithResult(command, result string) {
 	c.mon.Lock()
 	defer c.mon.Unlock()
-	c.workload.AddStringWithResult(command, result)
+	c.appendable().AddStringWithResult(command, result)
 	c.sendNextCommandWhilePossible()
 }
 

@@ -212,6 +212,8 @@ func (w *differentKeysInfiniteWorkload) Reset() {
 
 func (w *differentKeysInfiniteWorkload) InterRequestDelay() time.Duration { return w.Delay }
 
+var _ harness.Workload = (*differentKeysInfiniteWorkload)(nil)
+
 // DifferentKeysInfiniteWorkload alternates puts of random values to random
 // per-client keys with gets of those keys, waiting delay between requests.
 func DifferentKeysInfiniteWorkload(delay time.Duration) harness.Workload {

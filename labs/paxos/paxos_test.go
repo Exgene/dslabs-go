@@ -280,20 +280,21 @@ func (t *paxosTest) basic() {
 	t.RunSystem()
 	t.AssertRunInvariantsHold()
 
+	size := workload.(harness.AppendableWorkload).Size()
 	numLogsFull := 0
 	clearedOrChosenSlots := map[int]bool{}
 	for _, p := range paxosServers(t.RunState) {
-		if p.LastNonEmpty() >= workload.Size() {
+		if p.LastNonEmpty() >= size {
 			numLogsFull++
 		}
-		for i := 1; i <= workload.Size(); i++ {
+		for i := 1; i <= size; i++ {
 			if s := p.Status(i); s == Cleared || s == Chosen {
 				clearedOrChosenSlots[i] = true
 			}
 		}
 	}
 	t.AssertTrue(2*numLogsFull > t.RunState.NumServers(), "only %d servers' logs are full", numLogsFull)
-	for i := 1; i <= workload.Size(); i++ {
+	for i := 1; i <= size; i++ {
 		t.AssertTrue(clearedOrChosenSlots[i], "slot %d is not chosen or cleared at any server", i)
 	}
 }

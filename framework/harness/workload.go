@@ -17,53 +17,42 @@ type Workload interface {
 	NextCommandAndResult(client Address) (Command, Result)
 	// NextCommand returns the next command.
 	NextCommand(client Address) Command
+	// HasNext reports whether there are more commands.
 	HasNext() bool
+	// HasResults reports whether the workload has expected results.
 	HasResults() bool
+	// InterRequestDelay is the time a client waits between receiving a result
+	// and sending its next command (0 for no delay).
+	InterRequestDelay() time.Duration
+	// Reset restarts the workload from its first command.
+	Reset()
+}
+
+// AppendableWorkload is a workload backed by a list of commands that can be
+// extended while it runs, as RunState.AddCommand and friends do. Workloads
+// built by WorkloadBuilder implement it (appending panics if the workload
+// repeats or is infinite).
+type AppendableWorkload interface {
+	Workload
 	Add(command Command)
 	AddWithResult(command Command, result Result)
 	AddString(command string)
 	AddStringWithResult(command, result string)
-	// InterRequestDelay is the time a client waits between receiving a result
-	// and sending its next command (0 for no delay).
-	InterRequestDelay() time.Duration
-	Reset()
-	// Size is the number of commands in a finite workload (-1 if infinite).
+	// Size is the number of commands the workload sends (-1 if infinite).
 	Size() int
-	Infinite() bool
 }
 
 // Parser turns command and result strings into a command and its expected
 // result. hasResult is false when the workload has no result strings.
 type Parser func(command, result string, hasResult bool) (Command, Result, error)
 
-// InfiniteWorkloadBase can be embedded by custom infinite workloads; it
-// provides the methods that do not depend on the workload's contents.
+// InfiniteWorkloadBase can be embedded by custom infinite workloads. It
+// supplies HasNext (always true) and a zero InterRequestDelay; the embedding
+// type provides the rest of Workload.
 type InfiniteWorkloadBase struct{}
 
 // HasNext implements Workload.
 func (InfiniteWorkloadBase) HasNext() bool { return true }
-
-// Add implements Workload.
-func (InfiniteWorkloadBase) Add(Command) { panic("cannot add to an infinite workload") }
-
-// AddWithResult implements Workload.
-func (InfiniteWorkloadBase) AddWithResult(Command, Result) {
-	panic("cannot add to an infinite workload")
-}
-
-// AddString implements Workload.
-func (InfiniteWorkloadBase) AddString(string) { panic("cannot add to an infinite workload") }
-
-// AddStringWithResult implements Workload.
-func (InfiniteWorkloadBase) AddStringWithResult(string, string) {
-	panic("cannot add to an infinite workload")
-}
-
-// Size implements Workload.
-func (InfiniteWorkloadBase) Size() int { return -1 }
-
-// Infinite implements Workload.
-func (InfiniteWorkloadBase) Infinite() bool { return true }
 
 // InterRequestDelay implements Workload.
 func (InfiniteWorkloadBase) InterRequestDelay() time.Duration { return 0 }
@@ -309,7 +298,7 @@ func (w *standardWorkload) Size() int {
 	return w.listSize() * w.numTimes
 }
 
-func (w *standardWorkload) Infinite() bool { return !w.finite }
+var _ AppendableWorkload = (*standardWorkload)(nil)
 
 // WorkloadBuilder builds standard workloads from commands (and results) or
 // from command (and result) strings plus a Parser.

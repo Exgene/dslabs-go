@@ -218,6 +218,8 @@ func (w *transactionalDifferentKeysInfiniteWorkload) Reset() {
 
 func (w *transactionalDifferentKeysInfiniteWorkload) InterRequestDelay() time.Duration { return 0 }
 
+var _ harness.Workload = (*transactionalDifferentKeysInfiniteWorkload)(nil)
+
 // TransactionalDifferentKeysInfiniteWorkload alternates MultiPuts of random
 // values to random sets of per-client keys (one per shard) with MultiGets of
 // random key sets.
