@@ -84,10 +84,11 @@ func NewTest(t *testing.T, opts TestOpts) *Test {
 	}
 
 	tt := &Test{T: t, opts: opts}
+	// t.Context is canceled when the test ends, just before cleanups run.
 	if opts.Timeout > 0 && !timeoutsDisabled {
-		tt.ctx, tt.cancel = context.WithTimeout(context.Background(), opts.Timeout)
+		tt.ctx, tt.cancel = context.WithTimeout(t.Context(), opts.Timeout)
 	} else {
-		tt.ctx, tt.cancel = context.WithCancel(context.Background())
+		tt.ctx, tt.cancel = context.WithCancel(t.Context())
 	}
 	if opts.Categories&RunTest != 0 {
 		tt.RunSettings = NewRunSettings()
