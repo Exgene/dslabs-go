@@ -7,6 +7,8 @@ import (
 	"strings"
 	"sync"
 	"time"
+
+	"github.com/Exgene/dslabs-go/framework/deep"
 )
 
 // Node is implemented by pointers to structs that embed BaseNode and define
@@ -131,15 +133,15 @@ func (b *BaseNode) Send(message Message, to Address) {
 		return
 	}
 	if to == nil {
-		Logf(LevelSevere, "Attempting to send %v from %v to nil address, not sending", message, b.address)
+		Logf(LevelSevere, "Attempting to send %v from %v to nil address, not sending", show{message}, b.address)
 		return
 	}
 	env := b.environment()
 	if env == nil {
-		Logf(LevelSevere, "Attempting to send %v from %v to %v before node configured, not sending", message, b.address, to)
+		Logf(LevelSevere, "Attempting to send %v from %v to %v before node configured, not sending", show{message}, b.address, to)
 		return
 	}
-	Logf(LevelFinest, "MessageSend(%v -> %v, %v)", b.address, to, message)
+	Logf(LevelFinest, "MessageSend(%v -> %v, %v)", b.address, to, show{message})
 	env.Send(message, b.address, to)
 }
 
@@ -151,16 +153,16 @@ func (b *BaseNode) Broadcast(message Message, to []Address) {
 	}
 	for _, a := range to {
 		if a == nil {
-			Logf(LevelSevere, "Attempting to send %v from %v to set of nodes including nil, not sending message to any recipient", message, b.address)
+			Logf(LevelSevere, "Attempting to send %v from %v to set of nodes including nil, not sending message to any recipient", show{message}, b.address)
 			return
 		}
 	}
 	env := b.environment()
 	if env == nil {
-		Logf(LevelSevere, "Attempting to send %v from %v to %v before node configured, not sending", message, b.address, to)
+		Logf(LevelSevere, "Attempting to send %v from %v to %v before node configured, not sending", show{message}, b.address, to)
 		return
 	}
-	Logf(LevelFinest, "MessageSend(%v -> %v, %v)", b.address, to, message)
+	Logf(LevelFinest, "MessageSend(%v -> %v, %v)", b.address, to, show{message})
 	env.Broadcast(message, b.address, append([]Address(nil), to...))
 }
 
@@ -185,10 +187,10 @@ func (b *BaseNode) SetRange(timer Timer, min, max time.Duration) {
 	}
 	env := b.environment()
 	if env == nil {
-		Logf(LevelSevere, "Attempting to set %v from %v before node configured, not setting", timer, b.address)
+		Logf(LevelSevere, "Attempting to set %v from %v before node configured, not setting", show{timer}, b.address)
 		return
 	}
-	Logf(LevelFinest, "TimerSet(-> %v, %v)", b.address, timer)
+	Logf(LevelFinest, "TimerSet(-> %v, %v)", b.address, show{timer})
 	env.Set(timer, b.address, min, max)
 }
 
@@ -268,7 +270,7 @@ func handleMessageInternal(root Node, message Message, sender, destination Addre
 		Logf(LevelSevere, "Attempting to deliver message with destination %v to node %v, not delivering", destination, root.base().address)
 		return nil
 	}
-	Logf(LevelFiner, "MessageReceive(%v -> %v, %v)", sender, destination, message)
+	Logf(LevelFiner, "MessageReceive(%v -> %v, %v)", sender, destination, show{message})
 	return callHandler(root, destination, "Handle", message, sender, handleExceptions)
 }
 
@@ -281,7 +283,7 @@ func onTimerInternal(root Node, timer Timer, destination Address, handleExceptio
 		Logf(LevelSevere, "Attempting to deliver timer with destination %v to node %v, not delivering", destination, root.base().address)
 		return
 	}
-	Logf(LevelFiner, "TimerReceive(-> %v, %v)", destination, timer)
+	Logf(LevelFiner, "TimerReceive(-> %v, %v)", destination, show{timer})
 	callHandler(root, destination, "On", timer, nil, handleExceptions)
 }
 
@@ -377,7 +379,7 @@ func callHandler(root Node, destination Address, prefix string, arg any, sender 
 				stack := debug.Stack()
 				b := n.base()
 				if b.nodeSettings().LogExceptions {
-					Logf(LevelSevere, "Error invoking %s on %v with argument %v: %v\n%s", h.name, b.address, arg, p, stack)
+					Logf(LevelSevere, "Error invoking %s on %v with argument %v: %v\n%s", h.name, b.address, show{arg}, p, stack)
 				}
 				env := b.environment()
 				if env == nil || !env.HandlePanic(p, stack) {
@@ -398,3 +400,9 @@ func callHandler(root Node, destination Address, prefix string, arg any, sender 
 	}
 	return nil
 }
+
+// show defers rendering a value with deep.String until a log message is
+// actually written, so disabled log levels cost nothing.
+type show struct{ v any }
+
+func (s show) String() string { return deep.String(s.v) }
