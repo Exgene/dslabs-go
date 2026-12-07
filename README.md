@@ -10,7 +10,9 @@ templates: every place you need to write code is marked
 `// Your code here...`. The tests are ports of the Java test suites, with
 the same names, point values, timeouts and model-checking searches.
 
-Requires Go 1.24 or newer.
+Requires Go 1.24 or newer. The module path is
+`github.com/Exgene/dslabs-go`, so packages are imported as, for example,
+`github.com/Exgene/dslabs-go/framework`.
 
 ## Labs
 
@@ -86,7 +88,8 @@ Rules that differ from the Java version:
   hashes and compares node state with `framework/deep`. Use
   `framework.Set[T]` for sets, avoid goroutines, channels and wall-clock
   time inside nodes, and don't rely on map iteration order for anything
-  that affects state or messages.
+  that affects state or messages. Use `framework.SortedItems(s)` or
+  `slices.Sorted(s.All())` when order matters.
 - **Struct tags** control what the checker sees:
   - `dslabs:"ignore"`: not compared or hashed, but still copied.
   - `dslabs:"transient"`: not copied either.
@@ -99,6 +102,10 @@ Rules that differ from the Java version:
   `framework.NewSubAddress(parent.Address(), "paxos")`, register it with
   `AddSubNode`, then call its `Init`. Talk to it with
   `HandleMessageLocally`, and have it reach its parent the same way.
+- **Logging.** `framework.Logger()` returns a `log/slog` logger whose level
+  follows `DSLABS_LOG_LEVEL`, e.g.
+  `framework.Logger().Debug("elected", "node", s.Address(), "ballot", b)`.
+  `framework.SetLogger` replaces it.
 
 ## Test options
 
