@@ -6,9 +6,9 @@ import (
 	"strings"
 	"time"
 
-	"dslabs/framework"
-	"dslabs/framework/harness"
-	"dslabs/labs/kvstore"
+	"github.com/Exgene/dslabs-go/framework"
+	"github.com/Exgene/dslabs-go/framework/harness"
+	"github.com/Exgene/dslabs-go/labs/kvstore"
 )
 
 /* TransactionalKVStore command and result constructors */

@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 
-	"dslabs/framework"
+	"github.com/Exgene/dslabs-go/framework"
 )
 
 // PingClient sends one Ping at a time to the server, retrying until it gets

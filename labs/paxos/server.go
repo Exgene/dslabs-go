@@ -1,6 +1,6 @@
 package paxos
 
-import "dslabs/framework"
+import "github.com/Exgene/dslabs-go/framework"
 
 // PaxosServer is a Multi-Paxos replica.
 type PaxosServer struct {

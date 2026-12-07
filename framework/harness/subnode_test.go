@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
-	"dslabs/framework"
-	"dslabs/framework/harness"
+	"github.com/Exgene/dslabs-go/framework"
+	"github.com/Exgene/dslabs-go/framework/harness"
 )
 
 // A tiny system exercising sub-nodes. The client sends a request to the

@@ -4,8 +4,8 @@ import (
 	"testing"
 	"time"
 
-	"dslabs/framework"
-	"dslabs/framework/harness"
+	"github.com/Exgene/dslabs-go/framework"
+	"github.com/Exgene/dslabs-go/framework/harness"
 )
 
 // Lab 2, part 1: ViewServerTest.

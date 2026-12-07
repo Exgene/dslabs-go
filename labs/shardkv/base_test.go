@@ -10,11 +10,11 @@ import (
 	"testing"
 	"time"
 
-	"dslabs/framework"
-	"dslabs/framework/harness"
-	"dslabs/labs/kvstore/kvstoretest"
-	"dslabs/labs/paxos"
-	"dslabs/labs/shardmaster"
+	"github.com/Exgene/dslabs-go/framework"
+	"github.com/Exgene/dslabs-go/framework/harness"
+	"github.com/Exgene/dslabs-go/labs/kvstore/kvstoretest"
+	"github.com/Exgene/dslabs-go/labs/paxos"
+	"github.com/Exgene/dslabs-go/labs/shardmaster"
 )
 
 // Port of ShardStoreBaseTest.

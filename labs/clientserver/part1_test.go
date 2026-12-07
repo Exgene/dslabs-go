@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
-	"dslabs/framework/harness"
-	. "dslabs/labs/kvstore/kvstoretest"
+	"github.com/Exgene/dslabs-go/framework/harness"
+	. "github.com/Exgene/dslabs-go/labs/kvstore/kvstoretest"
 )
 
 // Lab 1, part 2: ClientServerPart1Test.

@@ -5,7 +5,7 @@ package shardkv
 import (
 	"unicode/utf16"
 
-	"dslabs/framework"
+	"github.com/Exgene/dslabs-go/framework"
 )
 
 // ShardStoreNode holds what servers and clients of the sharded store have in

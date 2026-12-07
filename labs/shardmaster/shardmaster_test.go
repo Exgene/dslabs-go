@@ -6,9 +6,9 @@ import (
 	"testing"
 	"time"
 
-	"dslabs/framework"
-	"dslabs/framework/deep"
-	"dslabs/framework/harness"
+	"github.com/Exgene/dslabs-go/framework"
+	"github.com/Exgene/dslabs-go/framework/deep"
+	"github.com/Exgene/dslabs-go/framework/harness"
 )
 
 // Lab 4, part 1: ShardMasterTest.

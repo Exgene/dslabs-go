@@ -3,7 +3,7 @@ package paxos
 import (
 	"context"
 
-	"dslabs/framework"
+	"github.com/Exgene/dslabs-go/framework"
 )
 
 // PaxosClient sends commands to a Paxos group.

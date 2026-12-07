@@ -1,6 +1,6 @@
 package clientserver
 
-import "dslabs/framework"
+import "github.com/Exgene/dslabs-go/framework"
 
 // SimpleServer receives requests and returns responses.
 //

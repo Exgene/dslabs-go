@@ -6,8 +6,8 @@ import (
 	"sync"
 	"time"
 
-	"dslabs/framework"
-	"dslabs/framework/deep"
+	"github.com/Exgene/dslabs-go/framework"
+	"github.com/Exgene/dslabs-go/framework/deep"
 )
 
 // Address, Message, etc. are re-exported for convenience in tests.

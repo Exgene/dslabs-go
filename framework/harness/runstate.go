@@ -9,8 +9,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	"dslabs/framework"
-	"dslabs/framework/deep"
+	"github.com/Exgene/dslabs-go/framework"
+	"github.com/Exgene/dslabs-go/framework/deep"
 )
 
 // RunState runs a system of nodes in real time: in multi-threaded mode each

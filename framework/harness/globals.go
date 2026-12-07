@@ -21,7 +21,7 @@ import (
 	"strconv"
 	"sync/atomic"
 
-	"dslabs/framework"
+	"github.com/Exgene/dslabs-go/framework"
 )
 
 func envInt(name string, def int) int {

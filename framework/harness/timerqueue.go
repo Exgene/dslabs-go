@@ -3,7 +3,7 @@ package harness
 import (
 	"strings"
 
-	"dslabs/framework/deep"
+	"github.com/Exgene/dslabs-go/framework/deep"
 )
 
 // timerQueue is the abstract timer queue of a single node used in search. In

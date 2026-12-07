@@ -4,9 +4,9 @@ import (
 	"testing"
 	"time"
 
-	"dslabs/framework/harness"
-	"dslabs/labs/kvstore"
-	. "dslabs/labs/kvstore/kvstoretest"
+	"github.com/Exgene/dslabs-go/framework/harness"
+	"github.com/Exgene/dslabs-go/labs/kvstore"
+	. "github.com/Exgene/dslabs-go/labs/kvstore/kvstoretest"
 )
 
 // Lab 1, part 1.

@@ -10,8 +10,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	"dslabs/framework"
-	"dslabs/framework/deep"
+	"github.com/Exgene/dslabs-go/framework"
+	"github.com/Exgene/dslabs-go/framework/deep"
 )
 
 // EndCondition says why a search ended.

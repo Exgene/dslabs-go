@@ -5,8 +5,8 @@ import (
 	"slices"
 	"sync"
 
-	"dslabs/framework"
-	"dslabs/framework/deep"
+	"github.com/Exgene/dslabs-go/framework"
+	"github.com/Exgene/dslabs-go/framework/deep"
 )
 
 // NodeGenerator creates the nodes and workloads of a system under test.

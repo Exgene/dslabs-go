@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"dslabs/framework"
-	"dslabs/framework/deep"
+	"github.com/Exgene/dslabs-go/framework"
+	"github.com/Exgene/dslabs-go/framework/deep"
 )
 
 // Category classifies a test. Categories are bit flags.

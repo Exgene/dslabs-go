@@ -1,6 +1,6 @@
 package kvstore
 
-import "dslabs/framework"
+import "github.com/Exgene/dslabs-go/framework"
 
 // Transaction is a simple, single-round transaction (i.e., a transaction
 // whose read and write sets are known a priori).

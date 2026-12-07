@@ -4,8 +4,8 @@ import (
 	"testing"
 	"time"
 
-	"dslabs/framework"
-	"dslabs/framework/harness"
+	"github.com/Exgene/dslabs-go/framework"
+	"github.com/Exgene/dslabs-go/framework/harness"
 )
 
 var sa framework.Address = framework.LocalAddress("pingserver")

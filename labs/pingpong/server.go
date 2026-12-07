@@ -1,6 +1,6 @@
 package pingpong
 
-import "dslabs/framework"
+import "github.com/Exgene/dslabs-go/framework"
 
 // PingServer answers every PingRequest with a PongReply.
 type PingServer struct {

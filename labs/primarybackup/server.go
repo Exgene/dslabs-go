@@ -1,6 +1,6 @@
 package primarybackup
 
-import "dslabs/framework"
+import "github.com/Exgene/dslabs-go/framework"
 
 // PBServer is a primary-backup replica.
 type PBServer struct {

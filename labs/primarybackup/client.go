@@ -3,7 +3,7 @@ package primarybackup
 import (
 	"context"
 
-	"dslabs/framework"
+	"github.com/Exgene/dslabs-go/framework"
 )
 
 // PBClient sends commands to the current primary.

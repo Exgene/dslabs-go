@@ -6,7 +6,7 @@ import (
 	"runtime/debug"
 	"strings"
 
-	"dslabs/framework/deep"
+	"github.com/Exgene/dslabs-go/framework/deep"
 )
 
 // PredicateFunc evaluates a predicate on a state, returning its value and an

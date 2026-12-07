@@ -4,7 +4,7 @@ package atmostonce
 import (
 	"fmt"
 
-	"dslabs/framework"
+	"github.com/Exgene/dslabs-go/framework"
 )
 
 // AMOCommand wraps a command so that it is executed at most once.

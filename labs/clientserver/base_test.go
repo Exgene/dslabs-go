@@ -3,10 +3,10 @@ package clientserver
 import (
 	"testing"
 
-	"dslabs/framework"
-	"dslabs/framework/harness"
-	"dslabs/labs/kvstore"
-	"dslabs/labs/kvstore/kvstoretest"
+	"github.com/Exgene/dslabs-go/framework"
+	"github.com/Exgene/dslabs-go/framework/harness"
+	"github.com/Exgene/dslabs-go/labs/kvstore"
+	"github.com/Exgene/dslabs-go/labs/kvstore/kvstoretest"
 )
 
 var serverAddr framework.Address = framework.LocalAddress("server")

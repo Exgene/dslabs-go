@@ -8,10 +8,10 @@ import (
 	"testing"
 	"time"
 
-	"dslabs/framework"
-	"dslabs/framework/harness"
-	"dslabs/labs/kvstore"
-	. "dslabs/labs/kvstore/kvstoretest"
+	"github.com/Exgene/dslabs-go/framework"
+	"github.com/Exgene/dslabs-go/framework/harness"
+	"github.com/Exgene/dslabs-go/labs/kvstore"
+	. "github.com/Exgene/dslabs-go/labs/kvstore/kvstoretest"
 )
 
 // Lab 2, part 2: PrimaryBackupTest.

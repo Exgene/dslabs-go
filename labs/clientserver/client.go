@@ -3,7 +3,7 @@ package clientserver
 import (
 	"context"
 
-	"dslabs/framework"
+	"github.com/Exgene/dslabs-go/framework"
 )
 
 // SimpleClient sends requests to a single server and returns responses.

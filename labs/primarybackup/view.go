@@ -2,7 +2,7 @@
 // store coordinated by a view server.
 package primarybackup
 
-import "dslabs/framework"
+import "github.com/Exgene/dslabs-go/framework"
 
 // View is a numbered assignment of primary and backup servers. Primary and
 // Backup may be nil.

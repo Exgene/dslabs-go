@@ -3,7 +3,7 @@ package shardkv
 import (
 	"context"
 
-	"dslabs/framework"
+	"github.com/Exgene/dslabs-go/framework"
 )
 
 // ShardStoreClient sends commands to the sharded store.

@@ -1,6 +1,6 @@
 package primarybackup
 
-import "dslabs/framework"
+import "github.com/Exgene/dslabs-go/framework"
 
 const (
 	startupViewNum = 0

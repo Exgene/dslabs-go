@@ -1,6 +1,6 @@
 package shardkv
 
-import "dslabs/framework"
+import "github.com/Exgene/dslabs-go/framework"
 
 // ShardStoreServer is a member of a replica group that stores some of the
 // shards.

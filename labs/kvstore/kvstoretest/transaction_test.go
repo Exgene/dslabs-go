@@ -3,9 +3,9 @@ package kvstoretest
 import (
 	"testing"
 
-	"dslabs/framework"
-	"dslabs/framework/deep"
-	"dslabs/labs/kvstore"
+	"github.com/Exgene/dslabs-go/framework"
+	"github.com/Exgene/dslabs-go/framework/deep"
+	"github.com/Exgene/dslabs-go/labs/kvstore"
 )
 
 func TestParseTransactions(t *testing.T) {

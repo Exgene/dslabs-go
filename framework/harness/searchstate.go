@@ -11,8 +11,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	"dslabs/framework"
-	"dslabs/framework/deep"
+	"github.com/Exgene/dslabs-go/framework"
+	"github.com/Exgene/dslabs-go/framework/deep"
 )
 
 // msgSet is an immutable-once-shared set of message envelopes.

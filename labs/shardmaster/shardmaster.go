@@ -5,7 +5,7 @@ package shardmaster
 import (
 	"fmt"
 
-	"dslabs/framework"
+	"github.com/Exgene/dslabs-go/framework"
 )
 
 // InitialConfigNum is the number of the first configuration.

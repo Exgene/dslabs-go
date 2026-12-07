@@ -4,7 +4,7 @@ package kvstore
 import (
 	"fmt"
 
-	"dslabs/framework"
+	"github.com/Exgene/dslabs-go/framework"
 )
 
 // KVStoreCommand is implemented by all key-value store commands.

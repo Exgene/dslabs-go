@@ -5,11 +5,11 @@ import (
 	"testing"
 	"time"
 
-	"dslabs/framework"
-	"dslabs/framework/deep"
-	"dslabs/framework/harness"
-	"dslabs/labs/kvstore"
-	"dslabs/labs/kvstore/kvstoretest"
+	"github.com/Exgene/dslabs-go/framework"
+	"github.com/Exgene/dslabs-go/framework/deep"
+	"github.com/Exgene/dslabs-go/framework/harness"
+	"github.com/Exgene/dslabs-go/labs/kvstore"
+	"github.com/Exgene/dslabs-go/labs/kvstore/kvstoretest"
 )
 
 // Lab 4, part 3: ShardStorePart2Test (transactions).
