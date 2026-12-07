@@ -244,7 +244,7 @@ func (s *search) run(initial *SearchState) *SearchResults {
 
 	if s.settings.MultiThreaded() {
 		var wg sync.WaitGroup
-		for i := 0; i < s.settings.GetNumThreads(); i++ {
+		for range s.settings.GetNumThreads() {
 			wg.Add(1)
 			go func() {
 				defer wg.Done()

@@ -128,7 +128,7 @@ func (v *vsTest) setupView(primary, backup framework.Address, ackView bool) {
 func (v *vsTest) timeoutFully(serversSendingPings ...framework.Address) {
 	v.Helper()
 	current := v.getView()
-	for i := 0; i < 2; i++ {
+	for range 2 {
 		for _, a := range serversSendingPings {
 			v.sendPing(current.ViewNum, a)
 		}

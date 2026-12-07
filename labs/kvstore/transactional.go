@@ -1,6 +1,10 @@
 package kvstore
 
-import "github.com/Exgene/dslabs-go/framework"
+import (
+	"maps"
+
+	"github.com/Exgene/dslabs-go/framework"
+)
 
 // Transaction is a simple, single-round transaction (i.e., a transaction
 // whose read and write sets are known a priori).
@@ -83,9 +87,7 @@ func (t MultiPut) ReadOnly() bool { return len(t.Values) == 0 }
 
 // Run implements Transaction.
 func (t MultiPut) Run(db map[string]string) KVStoreResult {
-	for k, v := range t.Values {
-		db[k] = v
-	}
+	maps.Copy(db, t.Values)
 	return MultiPutOk{}
 }
 

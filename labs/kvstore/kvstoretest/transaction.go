@@ -2,6 +2,7 @@ package kvstoretest
 
 import (
 	"fmt"
+	"maps"
 	"math/rand/v2"
 	"strings"
 	"time"
@@ -40,7 +41,7 @@ func MultiPut(keysAndValues ...any) kvstore.MultiPut {
 
 // MultiPutMap returns a MultiPut of the given values.
 func MultiPutMap(values map[string]string) kvstore.MultiPut {
-	return kvstore.MultiPut{Values: clone(values)}
+	return kvstore.MultiPut{Values: maps.Clone(values)}
 }
 
 // Swap returns a Swap of two keys.
@@ -55,19 +56,11 @@ func MultiGetResult(keysAndValues ...any) kvstore.MultiGetResult {
 
 // MultiGetResultMap returns a MultiGetResult of the given values.
 func MultiGetResultMap(values map[string]string) kvstore.MultiGetResult {
-	return kvstore.MultiGetResult{Values: clone(values)}
+	return kvstore.MultiGetResult{Values: maps.Clone(values)}
 }
 
 func MultiPutOk() kvstore.MultiPutOk { return kvstore.MultiPutOk{} }
 func SwapOk() kvstore.SwapOk         { return kvstore.SwapOk{} }
-
-func clone(m map[string]string) map[string]string {
-	c := make(map[string]string, len(m))
-	for k, v := range m {
-		c[k] = v
-	}
-	return c
-}
 
 // parseTransaction parses "MULTIGET:k1:k2...", "MULTIPUT:k1:v1:k2:v2..."
 // and "SWAP:k1:k2" command strings.
@@ -184,7 +177,7 @@ func (w *transactionalDifferentKeysInfiniteWorkload) NextCommandAndResult(a fram
 	w.Rand.Shuffle(len(w.ShardNums), func(i, j int) { w.ShardNums[i], w.ShardNums[j] = w.ShardNums[j], w.ShardNums[i] })
 	numKeys := w.Rand.IntN(w.NumShards) + 1
 	var keys []string
-	for i := 0; i < numKeys; i++ {
+	for i := range numKeys {
 		keys = append(keys, fmt.Sprintf("key-%v-%d", a, w.ShardNums[i]))
 	}
 
@@ -193,9 +186,7 @@ func (w *transactionalDifferentKeysInfiniteWorkload) NextCommandAndResult(a fram
 		for _, k := range keys {
 			puts[k] = harness.RandomAlphanumericFrom(w.Rand, 8)
 		}
-		for k, v := range puts {
-			w.Data[k] = v
-		}
+		maps.Copy(w.Data, puts)
 		w.LastWasGet = false
 		return MultiPutMap(puts), MultiPutOk()
 	}

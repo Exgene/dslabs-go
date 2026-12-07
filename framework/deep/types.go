@@ -33,7 +33,7 @@ func declaresSkipped(t reflect.Type) bool {
 		return false
 	}
 	if t.Kind() == reflect.Struct {
-		for i := 0; i < t.NumField(); i++ {
+		for i := range t.NumField() {
 			f := t.Field(i)
 			if f.Anonymous && (f.Type.Implements(skippedType) || reflect.PointerTo(f.Type).Implements(skippedType)) {
 				return false
@@ -144,7 +144,7 @@ func buildInfo(t reflect.Type, info *typeInfo) {
 		info.plain = getInfo(t.Elem()).plain
 	case reflect.Struct:
 		plain := true
-		for i := 0; i < t.NumField(); i++ {
+		for i := range t.NumField() {
 			sf := t.Field(i)
 			fi := fieldInfo{
 				name:     sf.Name,

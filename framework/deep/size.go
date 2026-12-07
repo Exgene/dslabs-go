@@ -75,14 +75,14 @@ func (s *sizer) extra(v reflect.Value) int64 {
 		s.seen[key] = struct{}{}
 		total := int64(v.Cap()) * int64(t.Elem().Size())
 		if !getInfo(t.Elem()).plain || t.Elem().Kind() == reflect.String {
-			for i := 0; i < v.Len(); i++ {
+			for i := range v.Len() {
 				total += s.extra(v.Index(i))
 			}
 		}
 		return total
 	case reflect.Array:
 		var total int64
-		for i := 0; i < v.Len(); i++ {
+		for i := range v.Len() {
 			total += s.extra(v.Index(i))
 		}
 		return total

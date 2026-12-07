@@ -407,11 +407,11 @@ func (t *paxosTest) synchronousClients() {
 	t.Helper()
 	const nIters, nClients = 20, 15
 	t.setupStatesWithWorkload(3, Builder().CommandStrings().Build())
-	for i := 0; i < nClients; i++ {
+	for i := range nClients {
 		t.RunState.AddClientWorker(client(i), nil)
 	}
 	t.StartSystem()
-	for i := 0; i < nIters; i++ {
+	for range nIters {
 		t.RunState.AddCommandString("PUT:foo:%r8")
 		t.WaitFor()
 		t.RunState.AddCommandString("GET:foo")
@@ -499,8 +499,8 @@ func TestPaxos11ClearsMemory(t *testing.T) {
 
 	// Now, add a bunch of large items
 	tt.StartSystem()
-	for i := 0; i < iters; i++ {
-		for key := 0; key < items; key++ {
+	for range iters {
+		for key := range items {
 			tt.SendCommandAndCheck(c, Put(key, harness.RandomASCII(valueSize)), PutOk())
 		}
 	}
@@ -514,8 +514,8 @@ func TestPaxos11ClearsMemory(t *testing.T) {
 	// Clear memory and let nodes talk to each other
 	tt.RunSettings.ResetNetwork()
 	tt.StartSystem()
-	for i := 0; i < 2; i++ {
-		for key := 0; key < items; key++ {
+	for range 2 {
+		for key := range items {
 			tt.SendCommandAndCheck(c, Put(key, "foo"), PutOk())
 		}
 	}
@@ -636,7 +636,7 @@ func (t *paxosTest) repartition(ctx context.Context, nClients int, holds [2]time
 		}
 	}
 	for {
-		for i := 0; i < 2; i++ {
+		for i := range 2 {
 			newPartition := slices.Clone(clients)
 			rand.Shuffle(len(srvs), func(a, b int) { srvs[a], srvs[b] = srvs[b], srvs[a] })
 			// Grab a majority

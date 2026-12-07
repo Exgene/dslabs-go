@@ -82,14 +82,14 @@ func (c *copier) copyInto(dst, src reflect.Value) {
 		if getInfo(t.Elem()).plain {
 			reflect.Copy(ns, src)
 		} else {
-			for i := 0; i < n; i++ {
+			for i := range n {
 				c.copyInto(ns.Index(i), src.Index(i))
 			}
 		}
 		dst.Set(ns)
 
 	case reflect.Array:
-		for i := 0; i < src.Len(); i++ {
+		for i := range src.Len() {
 			c.copyInto(dst.Index(i), src.Index(i))
 		}
 

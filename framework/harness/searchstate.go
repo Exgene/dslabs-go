@@ -1,11 +1,12 @@
 package harness
 
 import (
+	"cmp"
 	"fmt"
 	"io"
+	"maps"
 	"os"
 	"slices"
-	"sort"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -25,9 +26,7 @@ func newMsgSet() *msgSet { return &msgSet{m: map[deep.Hash]*MessageEnvelope{}} }
 
 func (s *msgSet) clone() *msgSet {
 	c := &msgSet{m: make(map[deep.Hash]*MessageEnvelope, len(s.m)+4), sum: s.sum}
-	for k, v := range s.m {
-		c.m[k] = v
-	}
+	maps.Copy(c.m, s.m)
 	return c
 }
 
@@ -146,9 +145,7 @@ func (s *SearchState) successor(addr Address, ev Event) *SearchState {
 		depth:       s.depth + 1,
 	}
 	ns.abstractState = s.abstractState.shallowCopy(ns)
-	for k, v := range s.timers {
-		ns.timers[k] = v
-	}
+	maps.Copy(ns.timers, s.timers)
 	ns.entries[addr] = s.entries[addr].clone()
 	if q, ok := ns.timers[addr]; ok {
 		ns.timers[addr] = q.clone()
@@ -179,9 +176,7 @@ func (s *SearchState) Clone() *SearchState {
 		newTimers:   append([]*TimerEnvelope(nil), s.newTimers...),
 	}
 	ns.abstractState = s.abstractState.shallowCopy(ns)
-	for k, v := range s.timers {
-		ns.timers[k] = v
-	}
+	maps.Copy(ns.timers, s.timers)
 	return ns
 }
 
@@ -546,7 +541,7 @@ func HumanReadableTrace(s *SearchState) []*SearchState {
 		for nx := range n.next {
 			nexts = append(nexts, nx)
 		}
-		sort.Slice(nexts, func(i, j int) bool { return nexts[i].order > nexts[j].order })
+		slices.SortFunc(nexts, func(a, b *graphNode) int { return cmp.Compare(b.order, a.order) })
 		for _, nx := range nexts {
 			delete(nx.prev, n)
 			if len(nx.prev) == 0 {
@@ -640,7 +635,7 @@ func (s *SearchState) String() string {
 	for _, m := range s.Network() {
 		msgs = append(msgs, m.String())
 	}
-	sort.Strings(msgs)
+	slices.Sort(msgs)
 	var timers []string
 	for _, a := range s.addressesLocked() {
 		timers = append(timers, fmt.Sprintf("%v=%s", a, s.timers[a]))

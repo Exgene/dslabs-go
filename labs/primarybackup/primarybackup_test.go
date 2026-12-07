@@ -175,7 +175,7 @@ func (t *pbTest) getView() View {
 // returned.
 func (t *pbTest) waitForView(primary, backup framework.Address) {
 	t.Helper()
-	for i := 0; i < 4; i++ {
+	for range 4 {
 		v := t.getView()
 		if v.Primary == primary && v.Backup == backup {
 			return
@@ -275,7 +275,7 @@ func TestPrimaryBackup05MaxViewServerPingsCount(t *testing.T) {
 	tt.StartSystem()
 
 	t1 := time.Now()
-	for i := 0; i < 500; i++ {
+	for i := range 500 {
 		tt.SendCommandAndCheck(c, Put(fmt.Sprintf("xk%d", i), i), PutOk())
 		tt.SendCommandAndCheck(c, Get(fmt.Sprintf("xk%d", i)), GetResult(i))
 		tt.Sleep(pingInterval / 10)
@@ -406,7 +406,7 @@ func (t *pbTest) concurrentPut() {
 	// Setup the clients and run the concurrent PUTs
 	for i := 1; i <= nClients; i++ {
 		var workload []harness.Command
-		for j := 0; j < nPuts; j++ {
+		for range nPuts {
 			workload = append(workload, Put(rand.IntN(nKeys), rand.Int32()))
 		}
 		t.RunState.AddClientWorker(client(i), Builder().Commands(workload...).Build())
@@ -424,7 +424,7 @@ func (t *pbTest) concurrentPut() {
 
 	// Read from the primary
 	var gets []harness.Command
-	for k := 0; k < nKeys; k++ {
+	for k := range nKeys {
 		gets = append(gets, Get(k))
 	}
 	readKeys := harness.WorkloadOf(gets...)
@@ -573,7 +573,7 @@ func (t *pbTest) repeatedCrashes() {
 		}
 	})
 
-	for i := 0; i < nClients; i++ {
+	for i := range nClients {
 		t.RunState.AddClientWorkerUnrecorded(client(i), DifferentKeysInfiniteWorkload(0))
 	}
 

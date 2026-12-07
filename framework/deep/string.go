@@ -1,9 +1,10 @@
 package deep
 
 import (
+	"cmp"
 	"fmt"
 	"reflect"
-	"sort"
+	"slices"
 	"strconv"
 	"strings"
 )
@@ -102,7 +103,7 @@ func (s *stringer) value(v reflect.Value) {
 			return
 		}
 		s.w("[")
-		for i := 0; i < v.Len(); i++ {
+		for i := range v.Len() {
 			if i > 0 {
 				s.w(", ")
 			}
@@ -126,7 +127,7 @@ func (s *stringer) value(v reflect.Value) {
 			vs.value(iter.Value())
 			entries = append(entries, entry{kb.String(), vb.String()})
 		}
-		sort.Slice(entries, func(i, j int) bool { return entries[i].k < entries[j].k })
+		slices.SortFunc(entries, func(a, b entry) int { return cmp.Compare(a.k, b.k) })
 		s.w("{")
 		for i, e := range entries {
 			if i > 0 {

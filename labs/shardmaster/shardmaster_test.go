@@ -290,7 +290,7 @@ func TestShardMaster05BasicJoinLeave(t *testing.T) {
 func TestShardMaster06HistoricalQueries(t *testing.T) {
 	tt := newSMTest(t, "Historical queries", 5)
 	tt.basicJoinLeave()
-	for i := 0; i < 5; i++ {
+	for i := range 5 {
 		tt.getConfig(InitialConfigNum+i, false, true)
 	}
 }
@@ -320,7 +320,7 @@ func TestShardMaster07MoveShards(t *testing.T) {
 
 func TestShardMaster08Determinism(t *testing.T) {
 	tt := newSMTest(t, "Application deterministic", 10)
-	for i := 0; i < 10; i++ {
+	for range 10 {
 		tt.shardMaster = NewShardMaster(100)
 		tt.execute(Join{1, group(1)})
 		config := tt.getConfig(-1, false, false)
@@ -340,7 +340,7 @@ func TestShardMaster08Determinism(t *testing.T) {
 
 		groupOneShards := framework.SortedItems(config.GroupInfo[1].Shards)
 		tt.AssertEqual(50, len(groupOneShards))
-		for j := 0; j < 10; j++ {
+		for j := range 10 {
 			tt.execute(Move{2, groupOneShards[j]})
 			config = tt.getConfig(-1, false, false)
 			tt.checkConfigMoved(j+1, 100, config, 1, 2)

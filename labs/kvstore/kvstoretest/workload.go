@@ -160,7 +160,7 @@ func PutWorkload() harness.Workload {
 // AppendDifferentKeyWorkload has each client append 0, 1, ... to its own key.
 func AppendDifferentKeyWorkload(numRounds int) harness.Workload {
 	var workload, results []string
-	for i := 0; i < numRounds; i++ {
+	for i := range numRounds {
 		workload = append(workload, fmt.Sprintf("APPEND:KEY-%%a:%d", i))
 		prev := ""
 		if i > 0 {

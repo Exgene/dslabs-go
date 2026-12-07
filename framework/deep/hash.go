@@ -2,11 +2,12 @@ package deep
 
 import (
 	"bytes"
+	"cmp"
 	"encoding/binary"
 	"hash/maphash"
 	"math"
 	"reflect"
-	"sort"
+	"slices"
 	"sync"
 	"sync/atomic"
 	"unsafe"
@@ -177,7 +178,7 @@ func (h *hasher) value(v reflect.Value) {
 			h.buf = append(h.buf, unsafe.Slice((*byte)(v.UnsafePointer()), n)...)
 			return
 		}
-		for i := 0; i < n; i++ {
+		for i := range n {
 			h.value(v.Index(i))
 		}
 	case reflect.Map:
@@ -196,11 +197,8 @@ func (h *hasher) value(v reflect.Value) {
 			entries = append(entries, digest(sub.buf))
 		}
 		h.path = sub.path
-		sort.Slice(entries, func(i, j int) bool {
-			if entries[i][0] != entries[j][0] {
-				return entries[i][0] < entries[j][0]
-			}
-			return entries[i][1] < entries[j][1]
+		slices.SortFunc(entries, func(a, b Hash) int {
+			return cmp.Or(cmp.Compare(a[0], b[0]), cmp.Compare(a[1], b[1]))
 		})
 		for _, e := range entries {
 			h.u64(e[0])

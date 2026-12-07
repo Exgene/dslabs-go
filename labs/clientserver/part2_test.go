@@ -90,8 +90,8 @@ func TestClientServerPart2_05GarbageCollection(t *testing.T) {
 	// Now, add a bunch of large items
 	tt.StartSystem()
 	kv := map[string]string{}
-	for i := 0; i < iters; i++ {
-		for key := 0; key < items; key++ {
+	for range iters {
+		for key := range items {
 			for c := 1; c <= numClients; c++ {
 				k := fmt.Sprintf("client%d-key%d", c, key)
 				v := harness.RandomASCII(valueSize)
@@ -112,7 +112,7 @@ func TestClientServerPart2_05GarbageCollection(t *testing.T) {
 	// Clear memory
 	tt.RunSettings.ResetNetwork()
 	tt.StartSystem()
-	for key := 0; key < items; key++ {
+	for key := range items {
 		for c := 1; c <= numClients; c++ {
 			k := fmt.Sprintf("client%d-key%d", c, key)
 			tt.SendCommandAndCheck(tt.RunState.Client(harness.Client(c)), Put(k, ""), PutOk())

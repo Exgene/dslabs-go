@@ -2,6 +2,7 @@ package harness
 
 import (
 	"fmt"
+	"maps"
 	"slices"
 	"sync"
 
@@ -121,10 +122,7 @@ func newAbstractState(gen *NodeGenerator, hooks stateHooks, mu *sync.Mutex) abst
 }
 
 func (s *abstractState) shallowCopy(hooks stateHooks) abstractState {
-	entries := make(map[Address]*nodeEntry, len(s.entries))
-	for k, v := range s.entries {
-		entries[k] = v
-	}
+	entries := maps.Clone(s.entries)
 	return abstractState{
 		mu: s.mu, hooks: hooks, gen: s.gen, entries: entries,
 		servers: s.servers, clientWorkers: s.clientWorkers, clients: s.clients,

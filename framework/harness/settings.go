@@ -1,6 +1,7 @@
 package harness
 
 import (
+	"maps"
 	"sync"
 	"time"
 )
@@ -46,18 +47,10 @@ func (s *testSettings[T]) copyFrom(o *testSettings[T]) {
 	s.maxTimeSecs = o.maxTimeSecs
 	s.singleThreaded = o.singleThreaded
 	s.deliverTimers = o.deliverTimers
-	for k, v := range o.timersActive {
-		s.timersActive[k] = v
-	}
-	for k, v := range o.linkActive {
-		s.linkActive[k] = v
-	}
-	for k, v := range o.senderActive {
-		s.senderActive[k] = v
-	}
-	for k, v := range o.receiverActive {
-		s.receiverActive[k] = v
-	}
+	maps.Copy(s.timersActive, o.timersActive)
+	maps.Copy(s.linkActive, o.linkActive)
+	maps.Copy(s.senderActive, o.senderActive)
+	maps.Copy(s.receiverActive, o.receiverActive)
 	s.networkActive = o.networkActive
 }
 
